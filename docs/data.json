@@ -1,0 +1,367 @@
+{
+  "overview": {
+    "revenue": 7701.0,
+    "customers": 8,
+    "books": 10,
+    "orders": 12
+  },
+  "queries": [
+    {
+      "id": 1,
+      "title": "Q1: All books in the Technology category, cheapest first",
+      "sql": "SELECT title, author, price\nFROM books\nWHERE category = 'Technology'\nORDER BY price ASC;",
+      "result": {
+        "columns": [
+          "title",
+          "author",
+          "price"
+        ],
+        "rows": [
+          {
+            "title": "Python for Beginners",
+            "author": "S. Roberts",
+            "price": 349.0
+          },
+          {
+            "title": "Data Stories",
+            "author": "K. Singh",
+            "price": 399.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "title": "Q2: Books that are out of stock",
+      "sql": "SELECT title, category\nFROM books\nWHERE stock = 0;",
+      "result": {
+        "columns": [
+          "title",
+          "category"
+        ],
+        "rows": [
+          {
+            "title": "Simple Sauces",
+            "category": "Cooking"
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "title": "Q3: Number of customers per city",
+      "sql": "SELECT city, COUNT(*) AS customers\nFROM customers\nGROUP BY city\nORDER BY customers DESC, city;",
+      "result": {
+        "columns": [
+          "city",
+          "customers"
+        ],
+        "rows": [
+          {
+            "city": "Cape Town",
+            "customers": 2
+          },
+          {
+            "city": "Durban",
+            "customers": 2
+          },
+          {
+            "city": "Johannesburg",
+            "customers": 2
+          },
+          {
+            "city": "Bloemfontein",
+            "customers": 1
+          },
+          {
+            "city": "Gqeberha",
+            "customers": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "title": "Q4: Total value of each order",
+      "sql": "SELECT o.order_id,\n       c.name AS customer,\n       o.order_date,\n       SUM(oi.quantity * oi.unit_price) AS order_total\nFROM orders o\nJOIN customers c ON c.customer_id = o.customer_id\nJOIN order_items oi ON oi.order_id = o.order_id\nGROUP BY o.order_id\nORDER BY o.order_id;",
+      "result": {
+        "columns": [
+          "order_id",
+          "customer",
+          "order_date",
+          "order_total"
+        ],
+        "rows": [
+          {
+            "order_id": 1,
+            "customer": "Thandi Mokoena",
+            "order_date": "2025-08-02",
+            "order_total": 727.0
+          },
+          {
+            "order_id": 2,
+            "customer": "Sipho Dlamini",
+            "order_date": "2025-08-05",
+            "order_total": 275.0
+          },
+          {
+            "order_id": 3,
+            "customer": "Lerato Nkosi",
+            "order_date": "2025-08-12",
+            "order_total": 830.0
+          },
+          {
+            "order_id": 4,
+            "customer": "Thandi Mokoena",
+            "order_date": "2025-08-20",
+            "order_total": 399.0
+          },
+          {
+            "order_id": 5,
+            "customer": "Pieter van Wyk",
+            "order_date": "2025-09-01",
+            "order_total": 615.0
+          },
+          {
+            "order_id": 6,
+            "customer": "Aisha Patel",
+            "order_date": "2025-09-07",
+            "order_total": 760.0
+          },
+          {
+            "order_id": 7,
+            "customer": "Lerato Nkosi",
+            "order_date": "2025-09-15",
+            "order_total": 748.0
+          },
+          {
+            "order_id": 8,
+            "customer": "Kagiso Molefe",
+            "order_date": "2025-09-22",
+            "order_total": 189.0
+          },
+          {
+            "order_id": 9,
+            "customer": "Sipho Dlamini",
+            "order_date": "2025-10-03",
+            "order_total": 720.0
+          },
+          {
+            "order_id": 10,
+            "customer": "Naledi Khumalo",
+            "order_date": "2025-10-11",
+            "order_total": 620.0
+          },
+          {
+            "order_id": 11,
+            "customer": "Thandi Mokoena",
+            "order_date": "2025-10-25",
+            "order_total": 908.0
+          },
+          {
+            "order_id": 12,
+            "customer": "Aisha Patel",
+            "order_date": "2025-11-04",
+            "order_total": 910.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "title": "Q5: Revenue per book category",
+      "sql": "SELECT b.category,\n       SUM(oi.quantity) AS copies_sold,\n       SUM(oi.quantity * oi.unit_price) AS revenue\nFROM order_items oi\nJOIN books b ON b.book_id = oi.book_id\nGROUP BY b.category\nORDER BY revenue DESC;",
+      "result": {
+        "columns": [
+          "category",
+          "copies_sold",
+          "revenue"
+        ],
+        "rows": [
+          {
+            "category": "Technology",
+            "copies_sold": 6,
+            "revenue": 2194.0
+          },
+          {
+            "category": "Art",
+            "copies_sold": 6,
+            "revenue": 1710.0
+          },
+          {
+            "category": "History",
+            "copies_sold": 5,
+            "revenue": 1525.0
+          },
+          {
+            "category": "Cooking",
+            "copies_sold": 5,
+            "revenue": 1285.0
+          },
+          {
+            "category": "Fiction",
+            "copies_sold": 5,
+            "revenue": 987.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "title": "Q6: Top 3 customers by total spend",
+      "sql": "SELECT c.name, c.city,\n       SUM(oi.quantity * oi.unit_price) AS total_spent\nFROM customers c\nJOIN orders o ON o.customer_id = c.customer_id\nJOIN order_items oi ON oi.order_id = o.order_id\nGROUP BY c.customer_id\nORDER BY total_spent DESC\nLIMIT 3;",
+      "result": {
+        "columns": [
+          "name",
+          "city",
+          "total_spent"
+        ],
+        "rows": [
+          {
+            "name": "Thandi Mokoena",
+            "city": "Johannesburg",
+            "total_spent": 2034.0
+          },
+          {
+            "name": "Aisha Patel",
+            "city": "Durban",
+            "total_spent": 1670.0
+          },
+          {
+            "name": "Lerato Nkosi",
+            "city": "Cape Town",
+            "total_spent": 1578.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "title": "Q7: Best-selling books by copies sold",
+      "sql": "SELECT b.title, SUM(oi.quantity) AS copies_sold\nFROM books b\nJOIN order_items oi ON oi.book_id = b.book_id\nGROUP BY b.book_id\nORDER BY copies_sold DESC, b.title\nLIMIT 5;",
+      "result": {
+        "columns": [
+          "title",
+          "copies_sold"
+        ],
+        "rows": [
+          {
+            "title": "Python for Beginners",
+            "copies_sold": 4
+          },
+          {
+            "title": "A Short History of Maps",
+            "copies_sold": 3
+          },
+          {
+            "title": "Colour and Light",
+            "copies_sold": 3
+          },
+          {
+            "title": "Cooking at Home",
+            "copies_sold": 3
+          },
+          {
+            "title": "Sketching Basics",
+            "copies_sold": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "title": "Q8: Customers who have never placed an order",
+      "sql": "SELECT c.name, c.city\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE o.order_id IS NULL;",
+      "result": {
+        "columns": [
+          "name",
+          "city"
+        ],
+        "rows": [
+          {
+            "name": "Johan Botha",
+            "city": "Gqeberha"
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "title": "Q9: Monthly revenue",
+      "sql": "SELECT substr(o.order_date, 1, 7) AS month,\n       SUM(oi.quantity * oi.unit_price) AS revenue\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.order_id\nGROUP BY month\nORDER BY month;",
+      "result": {
+        "columns": [
+          "month",
+          "revenue"
+        ],
+        "rows": [
+          {
+            "month": "2025-08",
+            "revenue": 2231.0
+          },
+          {
+            "month": "2025-09",
+            "revenue": 2312.0
+          },
+          {
+            "month": "2025-10",
+            "revenue": 2248.0
+          },
+          {
+            "month": "2025-11",
+            "revenue": 910.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "title": "Q10: Orders above the average order value",
+      "sql": "WITH order_totals AS (\n    SELECT o.order_id, o.customer_id,\n           SUM(oi.quantity * oi.unit_price) AS total\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.order_id\n    GROUP BY o.order_id\n)\nSELECT c.name, ot.order_id, ot.total\nFROM order_totals ot\nJOIN customers c ON c.customer_id = ot.customer_id\nWHERE ot.total > (SELECT AVG(total) FROM order_totals)\nORDER BY ot.total DESC;",
+      "result": {
+        "columns": [
+          "name",
+          "order_id",
+          "total"
+        ],
+        "rows": [
+          {
+            "name": "Aisha Patel",
+            "order_id": 12,
+            "total": 910.0
+          },
+          {
+            "name": "Thandi Mokoena",
+            "order_id": 11,
+            "total": 908.0
+          },
+          {
+            "name": "Lerato Nkosi",
+            "order_id": 3,
+            "total": 830.0
+          },
+          {
+            "name": "Aisha Patel",
+            "order_id": 6,
+            "total": 760.0
+          },
+          {
+            "name": "Lerato Nkosi",
+            "order_id": 7,
+            "total": 748.0
+          },
+          {
+            "name": "Thandi Mokoena",
+            "order_id": 1,
+            "total": 727.0
+          },
+          {
+            "name": "Sipho Dlamini",
+            "order_id": 9,
+            "total": 720.0
+          }
+        ]
+      }
+    }
+  ]
+}

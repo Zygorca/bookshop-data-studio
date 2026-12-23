@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookshop Data Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%2320352f%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-size=%2242%22 fill=%22white%22>B</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <div class="brand-mark">B</div>
+      <div><strong>Bookshop</strong><span>DATA STUDIO</span></div>
+    </div>
+    <nav>
+      <button class="nav-item active" data-view="overview">Overview</button>
+      <button class="nav-item" data-view="explorer">Query explorer</button>
+    </nav>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">SQL WORKSPACE</p>
+        <h1 id="page-title">Overview</h1>
+      </div>
+      <span class="status"><i></i> Database online</span>
+    </header>
+
+    <section id="overview-view" class="view active">
+      <div class="metrics">
+        <article><span>Total revenue</span><strong id="metric-revenue">—</strong><small>Across all orders</small></article>
+        <article><span>Orders</span><strong id="metric-orders">—</strong><small>Completed transactions</small></article>
+        <article><span>Customers</span><strong id="metric-customers">—</strong><small>Active customer records</small></article>
+        <article><span>Catalogue</span><strong id="metric-books">—</strong><small>Books in inventory</small></article>
+      </div>
+
+      <div class="overview-grid">
+        <article class="panel chart-panel">
+          <div class="panel-head"><div><span>Q5 · CATEGORY PERFORMANCE</span><h2>Revenue by category</h2></div></div>
+          <div id="category-chart" class="chart"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><span>QUICK QUESTIONS</span><h2>Business insights</h2></div></div>
+          <div id="question-list" class="question-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="explorer-view" class="view">
+      <div class="explorer-layout">
+        <aside class="query-menu">
+          <span class="menu-label">Saved queries</span>
+          <div id="query-list"></div>
+        </aside>
+        <div class="workspace">
+          <article class="panel editor-panel">
+            <div class="panel-head"><div><span id="query-number">QUERY 01</span><h2 id="query-title">Technology books</h2></div></div>
+            <textarea id="sql-editor" spellcheck="false"></textarea>
+            <div class="editor-footer">
+              <span id="sql-status">Ready</span>
+              <button id="run-button">Run query <b>▶</b></button>
+            </div>
+          </article>
+          <article class="panel results-panel">
+            <div class="panel-head"><div><span>OUTPUT</span><h2>Results</h2></div><span id="row-count" class="row-count"></span></div>
+            <div id="results" class="table-wrap"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
