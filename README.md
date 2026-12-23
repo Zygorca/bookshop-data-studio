@@ -1,5 +1,9 @@
 # Bookshop Data Studio
 
+**Project:** https://github.com/Zygorca/bookshop-data-studio
+
+**Dashboard:** https://zygorca.github.io/bookshop-data-studio/
+
 A complete SQLite project and interactive web dashboard for an imaginary bookshop.
 
 ## Run
